@@ -1,0 +1,41 @@
+From e407319f5ccffc9d0a0462c3f54c5ecceec1da6a Mon Sep 17 00:00:00 2001
+From: Russell Helmstedter <russell.helmstedter@oxnardunion.org>
+Date: Fri, 20 Nov 2026 09:29:36 -0800
+Subject: [PATCH] Replace pick_three with make_acronym in the .join() notes
+ tests
+
+Keeps the .join() notebook self-contained: shuffle is not taught until More List Tools.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01WL8Z2YPs1TfYamcY3nnUXL
+---
+ coding-projects/notes/join/test_join_practice.py | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/coding-projects/notes/join/test_join_practice.py b/coding-projects/notes/join/test_join_practice.py
+index c235fd3..98e5fc0 100644
+--- a/coding-projects/notes/join/test_join_practice.py
++++ b/coding-projects/notes/join/test_join_practice.py
+@@ -38,14 +38,8 @@ def test_remove_letter():
+     assert remove_letter("bagels", "z") == "bagels"
+ 
+ 
+-def test_pick_three():
+-    pick_three = _get("pick_three")
+-    results = set()
+-    for _ in range(30):
+-        result = pick_three(list("0123456789"))
+-        assert isinstance(result, str), "Return a string, not a list."
+-        assert len(result) == 3, "Return exactly three characters."
+-        assert len(set(result)) == 3, "No character should repeat."
+-        assert all(char in "0123456789" for char in result)
+-        results.add(result)
+-    assert len(results) > 1, "Shuffle the list so the result changes from run to run."
++def test_make_acronym():
++    make_acronym = _get("make_acronym")
++    assert make_acronym(["portable", "network", "graphics"]) == "PNG"
++    assert make_acronym(["Del", "Sol", "High", "School"]) == "DSHS"
++    assert make_acronym(["be"]) == "B"
+-- 
+2.43.0
+

@@ -1,0 +1,401 @@
+From fd639292bbe3c8d06702bbbf1f73ccd90799d330 Mon Sep 17 00:00:00 2001
+From: Russell Helmstedter <russell.helmstedter@oxnardunion.org>
+Date: Fri, 20 Nov 2026 08:53:48 -0800
+Subject: [PATCH] Add tests for the Your Turn sections of five notes notebooks
+
+Docstrings/type hints/constants, .join(), modulo, main(), and more list
+tools. The Run Tests cells reuse the Newbie Bites conftest to report results.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01WL8Z2YPs1TfYamcY3nnUXL
+---
+ .../docstrings/test_docstrings_practice.py    |  68 ++++++++++++
+ .../notes/join/test_join_practice.py          |  51 +++++++++
+ .../list-tools/test_list_tools_practice.py    |  61 ++++++++++
+ .../notes/main/test_main_practice.py          | 105 ++++++++++++++++++
+ .../notes/modulo/test_modulo_practice.py      |  60 ++++++++++
+ 5 files changed, 345 insertions(+)
+ create mode 100644 coding-projects/notes/docstrings/test_docstrings_practice.py
+ create mode 100644 coding-projects/notes/join/test_join_practice.py
+ create mode 100644 coding-projects/notes/list-tools/test_list_tools_practice.py
+ create mode 100644 coding-projects/notes/main/test_main_practice.py
+ create mode 100644 coding-projects/notes/modulo/test_modulo_practice.py
+
+diff --git a/coding-projects/notes/docstrings/test_docstrings_practice.py b/coding-projects/notes/docstrings/test_docstrings_practice.py
+new file mode 100644
+index 0000000..a3a829b
+--- /dev/null
++++ b/coding-projects/notes/docstrings/test_docstrings_practice.py
+@@ -0,0 +1,68 @@
++"""Tests for the Your Turn section of Python - Docstrings, Type Hints, and Constants."""
++import typing
++
++import docstrings_practice
++
++
++def _get(name):
++    func = getattr(docstrings_practice, name, None)
++    assert callable(func), f"Define a function called {name}() in the Your Code cell."
++    return func
++
++
++def _is_type(hint, expected):
++    return hint is expected or typing.get_origin(hint) is expected
++
++
++def test_find_longest_word_still_works():
++    find_longest_word = _get("find_longest_word")
++    assert find_longest_word(["be", "mindful", "proactive"]) == "proactive"
++    assert find_longest_word(["Ada", "Grace", "Alan"]) == "Grace"
++
++
++def test_find_longest_word_has_docstring():
++    docstring = (_get("find_longest_word").__doc__ or "").strip()
++    assert docstring, "Add a docstring as the first line inside find_longest_word()."
++    assert docstring.endswith("."), "End the docstring with a period."
++
++
++def test_find_longest_word_has_type_hints():
++    hints = _get("find_longest_word").__annotations__
++    assert "words" in hints, "Add a type hint to the words parameter."
++    assert _is_type(hints["words"], list), "words is a list."
++    assert "return" in hints, "Add a return type hint with ->."
++    assert hints["return"] is str, "find_longest_word() gives back a string."
++
++
++def test_is_even():
++    is_even = _get("is_even")
++    assert is_even(4) is True
++    assert is_even(0) is True
++    assert is_even(7) is False
++    assert is_even(-3) is False
++
++
++def test_passing_score_constant():
++    assert getattr(docstrings_practice, "PASSING_SCORE", None) == 50, (
++        "Make a constant called PASSING_SCORE with the value 50."
++    )
++
++
++def test_is_passing():
++    is_passing = _get("is_passing")
++    assert is_passing(50) is True
++    assert is_passing(93) is True
++    assert is_passing(49) is False
++
++
++def test_is_passing_uses_the_constant(monkeypatch):
++    is_passing = _get("is_passing")
++    monkeypatch.setattr(docstrings_practice, "PASSING_SCORE", 80)
++    assert is_passing(70) is False, "is_passing() should use PASSING_SCORE, not the number 50."
++    assert is_passing(80) is True, "is_passing() should use PASSING_SCORE, not the number 50."
++
++
++def test_is_passing_has_type_hints():
++    hints = _get("is_passing").__annotations__
++    assert hints.get("score") is int, "Add the type hint score: int."
++    assert hints.get("return") is bool, "Add the return type hint -> bool."
+diff --git a/coding-projects/notes/join/test_join_practice.py b/coding-projects/notes/join/test_join_practice.py
+new file mode 100644
+index 0000000..c235fd3
+--- /dev/null
++++ b/coding-projects/notes/join/test_join_practice.py
+@@ -0,0 +1,51 @@
++"""Tests for the Your Turn section of Python - Joining Strings with .join()."""
++from unittest.mock import patch
++
++import join_practice
++
++
++def _get(name):
++    func = getattr(join_practice, name, None)
++    assert callable(func), f"Define a function called {name}() in the Your Code cell."
++    return func
++
++
++def test_dash_date():
++    dash_date = _get("dash_date")
++    assert dash_date(["2026", "11", "16"]) == "2026-11-16"
++    assert dash_date(["1999", "12", "31"]) == "1999-12-31"
++
++
++def test_slash_date():
++    slash_date = _get("slash_date")
++    assert slash_date(["2026", "11", "16"]) == "2026/11/16"
++    assert slash_date(["1999", "12", "31"]) == "1999/12/31"
++
++
++@patch("builtins.input", side_effect=["be", "less", "helpful"])
++def test_print_sentence(input_mock, capfd):
++    print_sentence = _get("print_sentence")
++    print_sentence()
++    assert input_mock.call_count == 3, "Ask for exactly three words with input()."
++    output = capfd.readouterr()[0]
++    assert "be less helpful" in output, "Print the three words with one space between them."
++
++
++def test_remove_letter():
++    remove_letter = _get("remove_letter")
++    assert remove_letter("mississippi", "s") == "miiippi"
++    assert remove_letter("mississippi", "i") == "msssspp"
++    assert remove_letter("bagels", "z") == "bagels"
++
++
++def test_pick_three():
++    pick_three = _get("pick_three")
++    results = set()
++    for _ in range(30):
++        result = pick_three(list("0123456789"))
++        assert isinstance(result, str), "Return a string, not a list."
++        assert len(result) == 3, "Return exactly three characters."
++        assert len(set(result)) == 3, "No character should repeat."
++        assert all(char in "0123456789" for char in result)
++        results.add(result)
++    assert len(results) > 1, "Shuffle the list so the result changes from run to run."
+diff --git a/coding-projects/notes/list-tools/test_list_tools_practice.py b/coding-projects/notes/list-tools/test_list_tools_practice.py
+new file mode 100644
+index 0000000..ec423ca
+--- /dev/null
++++ b/coding-projects/notes/list-tools/test_list_tools_practice.py
+@@ -0,0 +1,61 @@
++"""Tests for the Your Turn section of Python - More List Tools."""
++import list_tools_practice
++
++
++def _get(name):
++    func = getattr(list_tools_practice, name, None)
++    assert callable(func), f"Define a function called {name}() in the Your Code cell."
++    return func
++
++
++def test_scramble_letters():
++    scramble_letters = _get("scramble_letters")
++    results = set()
++    for _ in range(30):
++        result = scramble_letters("KATHERINE")
++        assert isinstance(result, list), "Return a list of letters."
++        assert sorted(result) == sorted("KATHERINE"), "Use every letter exactly once."
++        results.add("".join(result))
++    assert len(results) > 1, "Shuffle the letters so the order changes from run to run."
++
++
++def test_scramble_word():
++    scramble_word = _get("scramble_word")
++    results = set()
++    for _ in range(30):
++        result = scramble_word("KATHERINE")
++        assert isinstance(result, str), "Return a string, not a list."
++        assert sorted(result) == sorted("KATHERINE"), "Use every letter exactly once."
++        results.add(result)
++    assert len(results) > 1, "Shuffle the letters so the order changes from run to run."
++
++
++def test_lowest_score():
++    lowest_score = _get("lowest_score")
++    assert lowest_score([88, 72, 95, 64, 81]) == 64
++    assert lowest_score([100]) == 100
++
++
++def test_highest_score():
++    highest_score = _get("highest_score")
++    assert highest_score([88, 72, 95, 64, 81]) == 95
++    assert highest_score([100]) == 100
++
++
++def test_print_roster(capfd):
++    print_roster = _get("print_roster")
++    print_roster(["Ada", "Grace", "Alan"], [88, 72, 95])
++    lines = [line for line in capfd.readouterr()[0].splitlines() if line.strip()]
++    assert len(lines) == 3, "Print one line for each student."
++    for line, name, score in zip(lines, ["Ada", "Grace", "Alan"], [88, 72, 95]):
++        assert name in line and str(score) in line, (
++            f"Each line should have a name and that student's score. Expected {name} and {score}."
++        )
++
++
++def test_count_matches():
++    count_matches = _get("count_matches")
++    assert count_matches("CAT", "COT") == 2
++    assert count_matches("248", "843") == 1
++    assert count_matches("123", "123") == 3
++    assert count_matches("123", "456") == 0
+diff --git a/coding-projects/notes/main/test_main_practice.py b/coding-projects/notes/main/test_main_practice.py
+new file mode 100644
+index 0000000..96086c2
+--- /dev/null
++++ b/coding-projects/notes/main/test_main_practice.py
+@@ -0,0 +1,105 @@
++"""Tests for the Your Turn section of Python - The main() Function."""
++import ast
++import importlib
++import sys
++from unittest.mock import patch
++
++
++def _fresh_import(module_name):
++    """Import the student's file from scratch, failing if it asks for input."""
++    sys.modules.pop(module_name, None)
++    with patch("builtins.input", side_effect=AssertionError(
++        f"Importing {module_name}.py asked for input. "
++        "Start the program with the if __name__ == \"__main__\": idiom."
++    )):
++        return importlib.import_module(module_name)
++
++
++def _tree(module_name):
++    with open(f"{module_name}.py") as file:
++        return ast.parse(file.read())
++
++
++def _functions(tree):
++    return [node.name for node in tree.body if isinstance(node, ast.FunctionDef)]
++
++
++def _ends_with_idiom(tree):
++    last = tree.body[-1] if tree.body else None
++    if not isinstance(last, ast.If):
++        return False
++    test = last.test
++    if not (isinstance(test, ast.Compare) and isinstance(test.left, ast.Name)
++            and test.left.id == "__name__"):
++        return False
++    calls = [node for node in ast.walk(last) if isinstance(node, ast.Call)]
++    return any(isinstance(call.func, ast.Name) and call.func.id == "main" for call in calls)
++
++
++# 1. area.py
++
++
++def test_area_import_does_not_run_program(capfd):
++    _fresh_import("area")
++    assert capfd.readouterr()[0] == "", "Importing area.py should not print anything."
++
++
++def test_area_has_main():
++    area = _fresh_import("area")
++    assert callable(getattr(area, "main", None)), "Define a function called main()."
++
++
++def test_area_ends_with_idiom():
++    assert _ends_with_idiom(_tree("area")), (
++        'End the file with the if __name__ == "__main__": idiom that calls main().'
++    )
++
++
++def test_area_still_works(capfd):
++    area = _fresh_import("area")
++    with patch("builtins.input", side_effect=["3", "4"]):
++        area.main()
++    assert "12" in capfd.readouterr()[0], "main() should still print the area."
++
++
++def test_area_calculate_area_unchanged():
++    area = _fresh_import("area")
++    assert area.calculate_area(3, 4) == 12
++    assert area.calculate_area(5, 10) == 50
++
++
++# 2. my_program.py
++
++
++def test_my_program_import_does_not_run_program(capfd):
++    my_program = _fresh_import("my_program")
++    assert callable(getattr(my_program, "main", None)), "Define a function called main()."
++    assert capfd.readouterr()[0] == "", "Importing my_program.py should not print anything."
++
++
++def test_my_program_main_is_first():
++    functions = _functions(_tree("my_program"))
++    assert "main" in functions, "Define a function called main()."
++    assert functions[0] == "main", "Define main() first, above the functions it calls."
++
++
++def test_my_program_has_two_more_functions():
++    functions = _functions(_tree("my_program"))
++    others = [name for name in functions if name != "main"]
++    assert len(others) >= 2, "Write at least two functions besides main()."
++
++
++def test_my_program_main_calls_them():
++    tree = _tree("my_program")
++    others = set(_functions(tree)) - {"main"}
++    main = next(node for node in tree.body
++                if isinstance(node, ast.FunctionDef) and node.name == "main")
++    called = {node.func.id for node in ast.walk(main)
++              if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)}
++    assert len(called & others) >= 2, "main() should call at least two of your other functions."
++
++
++def test_my_program_ends_with_idiom():
++    assert _ends_with_idiom(_tree("my_program")), (
++        'End the file with the if __name__ == "__main__": idiom that calls main().'
++    )
+diff --git a/coding-projects/notes/modulo/test_modulo_practice.py b/coding-projects/notes/modulo/test_modulo_practice.py
+new file mode 100644
+index 0000000..7b9e070
+--- /dev/null
++++ b/coding-projects/notes/modulo/test_modulo_practice.py
+@@ -0,0 +1,60 @@
++"""Tests for the Your Turn section of Python - Modulo."""
++import re
++
++import modulo_practice
++
++
++def _get(name):
++    func = getattr(modulo_practice, name, None)
++    assert callable(func), f"Define a function called {name}() in the Your Code cell."
++    return func
++
++
++def _numbers_in(text):
++    return [int(number) for number in re.findall(r"\d+", str(text))]
++
++
++def test_hours_and_minutes():
++    hours_and_minutes = _get("hours_and_minutes")
++    assert _numbers_in(hours_and_minutes(137)) == [2, 17]
++    assert _numbers_in(hours_and_minutes(95)) == [1, 35]
++    assert _numbers_in(hours_and_minutes(180)) == [3, 0]
++
++
++def test_pass_to_middle_of_table():
++    pass_to = _get("pass_to")
++    people = ["Ada", "Grace", "Alan", "Katherine", "Linus"]
++    assert pass_to(people, "Ada") == "Grace"
++    assert pass_to(people, "Alan") == "Katherine"
++
++
++def test_pass_to_wraps_around():
++    pass_to = _get("pass_to")
++    assert pass_to(["Ada", "Grace", "Alan", "Katherine", "Linus"], "Linus") == "Ada"
++    assert pass_to(["Mon", "Tue", "Wed"], "Wed") == "Mon"
++
++
++def test_shift_vowel_forward():
++    shift_vowel = _get("shift_vowel")
++    assert shift_vowel("A", 1) == "E"
++    assert shift_vowel("E", 2) == "O"
++    assert shift_vowel("A", 0) == "A"
++
++
++def test_shift_vowel_wraps_around():
++    shift_vowel = _get("shift_vowel")
++    assert shift_vowel("U", 1) == "A"
++    assert shift_vowel("O", 3) == "E"
++    assert shift_vowel("I", 10) == "I"
++
++
++def test_shift_vowel_backwards():
++    shift_vowel = _get("shift_vowel")
++    assert shift_vowel("E", -1) == "A"
++    assert shift_vowel("A", -1) == "U"
++
++
++def test_shift_vowel_not_a_vowel():
++    shift_vowel = _get("shift_vowel")
++    assert shift_vowel("B", 1) == "B", "A letter that is not a vowel comes back unchanged."
++    assert shift_vowel("Z", 3) == "Z", "A letter that is not a vowel comes back unchanged."
+-- 
+2.43.0
+
