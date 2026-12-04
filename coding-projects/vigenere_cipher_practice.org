@@ -1,0 +1,104 @@
+#+title: The Vigenère Cipher on Paper
+#+OPTIONS: toc:nil num:nil author:nil date:nil
+#+LATEX_HEADER: \usepackage[margin=0.75in]{geometry}
+#+LATEX_HEADER: \usepackage{parskip}
+#+LATEX_HEADER: \usepackage{enumitem}
+#+LATEX_HEADER: \setlist{nosep}
+#+LATEX_HEADER: \renewcommand{\arraystretch}{1.6}
+#+LATEX_HEADER: \hypersetup{colorlinks=true, urlcolor=blue}
+
+Name: @@latex:\rule{3in}{0.4pt}@@ Period: @@latex:\rule{0.75in}{0.4pt}@@
+
+The Caesar cipher has a weakness: one key for the whole message. The Vigenère cipher uses a *keyword* instead. Every letter of the keyword is its own Caesar key, and the message cycles through them.
+
+You need a copy of the *Vigenère square*.
+
+* How It Works
+
+1. Write the keyword above the message, one key letter per message letter. Repeat the keyword as many times as you need. A space does not use up a key letter.
+2. Find the key letter's row and the plaintext letter's column. The ciphertext letter is where they meet.
+
+* Part 1: Encrypt
+
+1. Encrypt =HELLO WORLD= with the keyword =CODE=.
+
+   #+ATTR_LATEX: :align |l|p{0.3in}|p{0.3in}|p{0.3in}|p{0.3in}|p{0.3in}|p{0.3in}|p{0.3in}|p{0.3in}|p{0.3in}|p{0.3in}|p{0.3in}|
+   |---+---+---+---+---+---+---+---+---+---+---+---|
+   | Plaintext | H | E | L | L | O |  | W | O | R | L | D |
+   |---+---+---+---+---+---+---+---+---+---+---+---|
+   | Key |  |  |  |  |  |  |  |  |  |  |  |
+   |---+---+---+---+---+---+---+---+---+---+---+---|
+   | Ciphertext |  |  |  |  |  |  |  |  |  |  |  |
+   |---+---+---+---+---+---+---+---+---+---+---+---|
+
+2. Encrypt this message with the keyword =DELSOL=.
+
+   #+begin_center
+   =BE MINDFUL AND BE PROACTIVE.=
+   #+end_center
+
+   #+LATEX: \vspace{6cm}
+
+* Part 2: Decrypt
+
+1. The square shows you how to encrypt. Work out how to use it to decrypt, and describe your method.
+
+   #+LATEX: \vspace{3.5cm}
+
+2. Decrypt this message with the keyword =RULES=.
+
+   #+begin_center
+   =EI HLAECYK, FF WZQHCUTRAEA, YS WOWFWWJ.=
+   #+end_center
+
+   #+LATEX: \vspace{6.5cm}
+
+#+LATEX: \newpage
+
+* Part 3: Your Own Message
+
+1. Pick a keyword and a short message. Encrypt it. Show your work here, and copy the ciphertext and the keyword onto a scrap of paper.
+
+   #+LATEX: \vspace{6cm}
+
+2. Trade scraps with a classmate and decrypt their message.
+
+   #+LATEX: \vspace{6cm}
+
+#+LATEX: \newpage
+
+* Part 4: Compare
+
+1. =HELLO= has two Ls. What happened to them in your ciphertext? What would have happened to them in a Caesar cipher?
+
+   #+LATEX: \vspace{3cm}
+
+2. Your ciphertext for =HELLO WORLD= has two Rs. Were they the same letter in the plaintext?
+
+   #+LATEX: \vspace{2.5cm}
+
+3. Why do your answers to questions 1 and 2 make the Vigenère cipher harder to break than the Caesar cipher?
+
+   #+LATEX: \vspace{3.5cm}
+
+4. Encrypt =AAAAAAAA= with the keyword =CODE=. What do you notice? Why does it happen?
+
+   #+LATEX: \vspace{3.5cm}
+
+5. Read across row D of the square. Where have you seen it before? What does that tell you about how the two ciphers are related?
+
+   #+LATEX: \vspace{3.5cm}
+
+* Part 5: Think Like a Programmer
+
+1. A computer does not have a square to look things up in. It has to calculate. What calculation does row C stand for? Row O? Explain how to turn any key letter into a number.
+
+   #+LATEX: \vspace{3.5cm}
+
+2. A message is 40 letters long and the keyword is =CODE=. Which key letter encrypts the 23rd letter? Find it without writing out all 40.
+
+   #+LATEX: \vspace{3cm}
+
+3. Your Caesar cipher program already encrypts a message with one key. What has to change to turn it into a Vigenère cipher program? What can stay exactly the same?
+
+   #+LATEX: \vspace{4cm}
