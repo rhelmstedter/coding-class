@@ -58,3 +58,4 @@ The websites below offer +short+ interesting coding challenges for a range of ab
 
 ** Non-coding Assignments
 - [[file:coding-projects/song_analysis.org][Song Analysis]]
+- [[file:coding-projects/vocab_card_sort.org][Vocabulary Card Sort]] ([[file:coding-projects/vocab_cards.org][cards]])

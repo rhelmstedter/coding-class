@@ -1,0 +1,62 @@
+#+title: Breaking the Caesar Cipher
+#+OPTIONS: toc:nil num:nil author:nil date:nil title:nil
+#+LATEX_HEADER: \usepackage[margin=0.75in]{geometry}
+#+LATEX_HEADER: \usepackage{parskip}
+#+LATEX_HEADER: \usepackage{enumitem}
+#+LATEX_HEADER: \setlist{nosep}
+#+LATEX_HEADER: \hypersetup{colorlinks=true, urlcolor=blue}
+
+#+LATEX: \begin{center}\LARGE Breaking the Caesar Cipher\end{center}
+
+Name: @@latex:\rule{3in}{0.4pt}@@ Period: @@latex:\rule{0.75in}{0.4pt}@@
+
+You intercepted some messages. Each one was encrypted with a Caesar cipher, and each one has a different key. Nobody is going to tell you the keys.
+
+* Part 1: Crack It
+
+1. =L QCTPYO TY YPPO TD L QCTPYO TYOPPO=
+
+   #+LATEX: \vspace{3.6cm}
+
+2. How did you do it? Describe your strategy so that another group could use it.
+
+   #+LATEX: \vspace{2.6cm}
+
+* Part 2: Crack It Faster
+
+For each message, write the plaintext and the key.
+
+1. =FXXM FX UXABGW MAX EBUKTKR TYMXK LVAHHE=
+
+   #+LATEX: \vspace{3.6cm}
+
+2. The sender took out the spaces and regrouped the letters in fives.
+
+   #+begin_center
+   =JXUBU JJUHU QFFUQ HICEH UJXQD QDOEJ XUHBU JJUHY= \\
+   =DUDWB YIXIE SEKDJ JXUBU JJUHI VYHIJ QDTJX UDJUI= \\
+   =JJXUR UIJWK UIIRU VEHUO EKIFU DTJYC UEDJX UHUIJ= \\
+   #+end_center
+
+   #+LATEX: \vspace{4.5cm}
+
+   #+LATEX: \newpage
+
+3. =RWTTG=
+
+   #+LATEX: \vspace{4cm}
+
+4. How sure are you about your answer to question 3? Compare with another group.
+
+   #+LATEX: \vspace{2.8cm}
+
+* Part 3: Think Like a Programmer
+
+1. Write an algorithm that cracks /any/ Caesar cipher message. Be exact enough that a computer could follow it.
+
+   #+LATEX: \vspace{8.5cm}
+
+2. Which part of your algorithm is hardest for a computer? Which part is hardest for a person?
+
+   #+LATEX: \vspace{2.5cm}
+

@@ -76,21 +76,23 @@ To encrypt a letter, find its index, add the key, and write the letter at the ne
 
    #+LATEX: \answerbox{3cm}
 
+#+LATEX: \newpage
+
 * Part 3: Your Own Message
 
 1. Pick a key and a short message. Encrypt it. Show your work here, then give a classmate the ciphertext and the key.
 
-   #+LATEX: \answerbox{5cm}
+   #+LATEX: \answerbox{4.5cm}
 
 2. Decrypt the message your classmate gave you.
 
-   #+LATEX: \answerbox{5cm}
+   #+LATEX: \answerbox{4.5cm}
 
 * Part 4: Think Like a Programmer
 
 1. Write the steps for encrypting *one letter* in plain English. Be exact enough that a computer could follow them.
 
-   #+LATEX: \answerbox{5cm}
+   #+LATEX: \answerbox{4.5cm}
 
 2. What should your steps do with a space, a number, or a question mark?
 

@@ -1,11 +1,13 @@
 #+title: The Vigenère Cipher on Paper
-#+OPTIONS: toc:nil num:nil author:nil date:nil
+#+OPTIONS: toc:nil num:nil author:nil date:nil title:nil
 #+LATEX_HEADER: \usepackage[margin=0.75in]{geometry}
 #+LATEX_HEADER: \usepackage{parskip}
 #+LATEX_HEADER: \usepackage{enumitem}
 #+LATEX_HEADER: \setlist{nosep}
 #+LATEX_HEADER: \renewcommand{\arraystretch}{1.6}
 #+LATEX_HEADER: \hypersetup{colorlinks=true, urlcolor=blue}
+
+#+LATEX: \begin{center}\LARGE The Vigenère Cipher on Paper\end{center}
 
 Name: @@latex:\rule{3in}{0.4pt}@@ Period: @@latex:\rule{0.75in}{0.4pt}@@
 
@@ -45,6 +47,8 @@ You need a copy of the *Vigenère square*.
 
    #+LATEX: \vspace{3.5cm}
 
+   #+LATEX: \newpage
+
 2. Decrypt this message with the keyword =RULES=.
 
    #+begin_center
@@ -52,8 +56,6 @@ You need a copy of the *Vigenère square*.
    #+end_center
 
    #+LATEX: \vspace{6.5cm}
-
-#+LATEX: \newpage
 
 * Part 3: Your Own Message
 
@@ -88,6 +90,8 @@ You need a copy of the *Vigenère square*.
 5. Read across row D of the square. Where have you seen it before? What does that tell you about how the two ciphers are related?
 
    #+LATEX: \vspace{3.5cm}
+
+#+LATEX: \newpage
 
 * Part 5: Think Like a Programmer
 
