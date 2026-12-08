@@ -1,13 +1,14 @@
 #+title: The Caesar Cipher on Paper
 # Google Doc version for Canvas: https://docs.google.com/document/d/1V5edr17a1k-WvTKF22D4XQOZ16bOhjKwL8XhvAkdYGY/edit
-#+OPTIONS: toc:nil num:nil author:nil date:nil
+#+OPTIONS: toc:nil num:nil author:nil date:nil title:nil
 #+LATEX_HEADER: \usepackage[margin=0.75in]{geometry}
 #+LATEX_HEADER: \usepackage{parskip}
 #+LATEX_HEADER: \usepackage{enumitem}
 #+LATEX_HEADER: \setlist{nosep}
 #+LATEX_HEADER: \renewcommand{\arraystretch}{1.6}
-#+LATEX_HEADER: \newcommand{\answerbox}[1]{\par\noindent\fbox{\parbox[t][#1][t]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\mbox{}}}\par\medskip}
 #+LATEX_HEADER: \hypersetup{colorlinks=true, urlcolor=blue}
+
+#+LATEX: \begin{center}\LARGE The Caesar Cipher on Paper\end{center}
 
 Name: @@latex:\rule{3in}{0.4pt}@@ Period: @@latex:\rule{0.75in}{0.4pt}@@
 
@@ -48,17 +49,21 @@ To encrypt a letter, find its index, add the key, and write the letter at the ne
    | Ciphertext |  |  |  |  |  |  |  |  |  |  |  |
    |---+---+---+---+---+---+---+---+---+---+---+---|
 
+   #+LATEX: \medskip
+
 2. Encrypt =ZEBRA= with key 3. Something goes wrong. What is the problem, and what should you do about it?
 
-   #+LATEX: \answerbox{4cm}
+   #+LATEX: \vspace{6cm}
+
+   #+LATEX: \newpage
 
 3. Encrypt =PYTHON IS FUN= with key 10.
 
-   #+LATEX: \answerbox{4.5cm}
+   #+LATEX: \vspace{11cm}
 
-4. Write one rule for getting from /index + key/ to the new index. It has to work for every letter, including the ones that do not go past Z.
+4. Write a mathematical expression that turns /index + key/ into the correct new index. It has to work for every letter, including the ones that do not go past Z.
 
-   #+LATEX: \answerbox{3cm}
+   #+LATEX: \vspace{8cm}
 
 #+LATEX: \newpage
 
@@ -66,15 +71,15 @@ To encrypt a letter, find its index, add the key, and write the letter at the ne
 
 1. Decrypt =IL WYVHJAPCL=. The key is 7.
 
-   #+LATEX: \answerbox{4.5cm}
+   #+LATEX: \vspace{7.5cm}
 
 2. Decrypt =HI QBCHCHA=. The key is 20.
 
-   #+LATEX: \answerbox{4.5cm}
+   #+LATEX: \vspace{7.5cm}
 
 3. Something went wrong again while you were decrypting. What was it, which letters caused it, and how did you fix it?
 
-   #+LATEX: \answerbox{3cm}
+   #+LATEX: \vspace{5cm}
 
 #+LATEX: \newpage
 
@@ -82,18 +87,18 @@ To encrypt a letter, find its index, add the key, and write the letter at the ne
 
 1. Pick a key and a short message. Encrypt it. Show your work here, then give a classmate the ciphertext and the key.
 
-   #+LATEX: \answerbox{4.5cm}
+   #+LATEX: \vspace{5cm}
 
 2. Decrypt the message your classmate gave you.
 
-   #+LATEX: \answerbox{4.5cm}
+   #+LATEX: \vspace{5cm}
 
 * Part 4: Think Like a Programmer
 
 1. Write the steps for encrypting *one letter* in plain English. Be exact enough that a computer could follow them.
 
-   #+LATEX: \answerbox{4.5cm}
+   #+LATEX: \vspace{5.5cm}
 
 2. What should your steps do with a space, a number, or a question mark?
 
-   #+LATEX: \answerbox{2cm}
+   #+LATEX: \vspace{2cm}
