@@ -1,0 +1,35 @@
+#+title: Vocabulary Card Sort
+#+OPTIONS: toc:nil num:nil author:nil date:nil title:nil
+#+LATEX_HEADER: \usepackage[margin=0.75in]{geometry}
+#+LATEX_HEADER: \usepackage{parskip}
+#+LATEX_HEADER: \usepackage{enumitem}
+#+LATEX_HEADER: \setlist{nosep}
+#+LATEX_HEADER: \hypersetup{colorlinks=true, urlcolor=blue}
+
+#+LATEX: \begin{center}\LARGE Vocabulary Card Sort\end{center}
+
+Name: @@latex:\rule{3in}{0.4pt}@@ Period: @@latex:\rule{0.75in}{0.4pt}@@
+
+Your table shares one set of 45 cards. Sort the cards together, but fill out your own handout. Every card has to go somewhere, and everyone at the table has to be able to explain why.
+
+1. *Sort.* Put the cards into 4 to 7 categories. Your table decides the categories. Write each category name and the rule for what belongs in it.
+
+   #+LATEX: \vspace{8.5cm}
+
+2. *Sort again.* Start over with completely different categories. This time every category must have cards from at least two of our units (Digital Information, Python, The Internet). Write the new names and rules.
+
+   #+LATEX: \vspace{8.5cm}
+
+   #+LATEX: \newpage
+
+3. *Argue.* Which card was hardest to place? Give the best case for two different categories.
+
+   #+LATEX: \vspace{6cm}
+
+4. *Connect.* On your own, pick three cards that did not end up together. Write one or two true sentences that use all three.
+
+   #+LATEX: \vspace{5.5cm}
+
+5. *Extend.* Write two new cards using vocabulary from our cryptography work. Where does each one belong in your second sort? If it does not fit anywhere, what category would you add, and which of the 45 cards would move there with it?
+
+   #+LATEX: \vspace{7cm}

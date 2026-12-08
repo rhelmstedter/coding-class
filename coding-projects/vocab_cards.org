@@ -1,0 +1,33 @@
+#+title: Vocabulary Cards
+#+OPTIONS: toc:nil num:nil author:nil date:nil title:nil
+#+LATEX_HEADER: \usepackage[margin=0.5in]{geometry}
+#+LATEX_HEADER: \usepackage{parskip}
+#+LATEX_HEADER: \usepackage{enumitem}
+#+LATEX_HEADER: \setlist{nosep}
+#+LATEX_HEADER: \hypersetup{colorlinks=true, urlcolor=blue}
+#+LATEX_HEADER: \usepackage{array}
+#+LATEX_HEADER: \pagestyle{empty}
+#+LATEX_HEADER: \setlength{\tabcolsep}{3pt}
+#+LATEX_HEADER: \newcolumntype{C}{>{\centering\arraybackslash\large\bfseries}m{1.36in}}
+#+LATEX_HEADER: \newcolumntype{F}{@{\rule[-0.53in]{0pt}{1.06in}\hspace{3pt}}C}
+
+#+ATTR_LATEX: :align |F|C|C|C|C|
+|---+---+---+---+---|
+| Packet | Hypertext Transfer Protocol (HTTP) | Protocol | Byte | Digital Data |
+|---+---+---+---+---|
+| Strings | IP Address | Computing System | Iteration | World Wide Web |
+|---+---+---+---+---|
+| Creative commons | Fault Tolerant | Method | Numerics | Router |
+|---+---+---+---+---|
+| Intellectual property | Conditional statements | Packet Metadata | Computing Network | Path |
+|---+---+---+---+---|
+| Iterable | Redundancy | Type conversion (casting) | Binary | Scalability |
+|---+---+---+---+---|
+| Transmission Control Protocol (TCP) | Domain Name System (DNS) | Computing Device | Data Stream | For loop |
+|---+---+---+---+---|
+| Lossless compression | Index | Variable | Round-off error | Logical Operators |
+|---+---+---+---+---|
+| User Datagram Protocol (UDP) | Bit | Overflow error | Sampling | Lossy compression |
+|---+---+---+---+---|
+| Bandwidth | While loop | Analog Data | Return value | Function |
+|---+---+---+---+---|
