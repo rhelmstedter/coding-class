@@ -61,7 +61,7 @@ To encrypt a letter, find its index, add the key, and write the letter at the ne
 
    #+LATEX: \vspace{11cm}
 
-4. Write a mathematical expression that turns /index + key/ into the correct new index. It has to work for every letter, including the ones that do not go past Z.
+4. Write a mathematical expression that turns /index + key/ into the correct new index. The same expression has to work for letters that go past Z and letters that do not.
 
    #+LATEX: \vspace{8cm}
 
