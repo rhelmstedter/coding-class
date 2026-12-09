@@ -23,7 +23,7 @@ These are the instructional Colab notebooks for the Python unit, listed in the o
 | 15 | [[https://colab.research.google.com/drive/1StPSwytR49jsBVyE1syOwZjWD2jnYzPb][Joining Strings with .join()]]             |                                                     | [[file:join/test_join_practice.py][=test_join_practice.py=]]       |
 | 16 | [[https://colab.research.google.com/drive/1_ukLWe_fZJGfZdmdBjtxEn38bVwxtW6P][The main() Function]]                      |                                                     | [[file:main/test_main_practice.py][=test_main_practice.py=]]       |
 | 17 | [[https://colab.research.google.com/drive/1EhWTp9SzK96089qHLVCBR3BspZP3Cl6P][More List Tools]]                          | Mastermind, then [[file:../bagels.org][Bagels]] ([[file:../cryptography.org][Cryptography]])          | [[file:list-tools/test_list_tools_practice.py][=test_list_tools_practice.py=]] |
-| 18 | [[https://colab.research.google.com/drive/1Ux7nbznPVt5QBMHWorlNwsBUtR2xxp3C][Modulo]]                                   | Caesar cipher ([[file:../cryptography.org][Cryptography]])                         | [[file:modulo/test_modulo_practice.py][=test_modulo_practice.py=]]     |
+| 18 | [[https://colab.research.google.com/drive/1Ux7nbznPVt5QBMHWorlNwsBUtR2xxp3C][Alternate Division]]                       | Caesar cipher ([[file:../cryptography.org][Cryptography]])                         | [[file:modulo/test_modulo_practice.py][=test_modulo_practice.py=]]     |
 
 * Tests
 
