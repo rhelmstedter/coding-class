@@ -102,7 +102,6 @@ def get_clues(guess: str, secret_num: str) -> str:
             clues.append("Pico")
     if len(clues) == 0:
         return "Bagels"
-    # Sort the clues so their order doesn't give away information.
     clues.sort()
     return " ".join(clues)
 
